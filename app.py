@@ -428,7 +428,7 @@ def registro():
         password_encriptado = bcrypt.hashpw(password.encode(), bcrypt.gensalt())
 
         conn = get_connection()
-        cursor = conn.cursor()
+        cursor = conn.cursor(buffered=True)
 
         try:
             cursor.execute("""
@@ -438,7 +438,8 @@ def registro():
 
             conn.commit()
 
-            usuario_id = cursor.lastrowid
+            cursor.execute("SELECT id FROM usuarios WHERE correo = %s", (correo,))
+            usuario_id = cursor.fetchone()[0]
 
             try:
                 send_welcome_email(correo, nombre, usuario_id)
