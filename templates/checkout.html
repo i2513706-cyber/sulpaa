@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* ============================= */
+/* FONDO GENERAL */
+/* ============================= */
+body {
+    background: #f5f7fa;
+}
+
+/* ============================= */
+/* TARJETA PRINCIPAL */
+/* ============================= */
+.checkout-card {
+    max-width: 550px;
+    margin: auto;
+    margin-top: 60px;
+    border-radius: 16px;
+    padding: 35px;
+    background: white;
+}
+
+/* ============================= */
+/* TITULOS */
+/* ============================= */
+.checkout-title {
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* ============================= */
+/* BOTÓN PRINCIPAL */
+/* ============================= */
+.btn-sulpaa {
+    background: linear-gradient(90deg, #059669, #047857);
+    color: white;
+    border: none;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 12px;
+    transition: all 0.2s ease;
+}
+
+.btn-sulpaa:hover {
+    opacity: 0.9;
+}
+
+/* ============================= */
+/* MAPA */
+/* ============================= */
+#mapa {
+    height: 220px;
+    background: #e9ecef;
+    border-radius: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    margin-bottom:15px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+</style>
+
+<div class="container">
+
+<div class="card shadow-sm checkout-card">
+
+<h4 class="checkout-title">Finalizar compra</h4>
+
+<form method="POST" action="/procesar_compra" onsubmit="return confirmarCompra()">
+
+<!-- ========================= -->
+<!-- TIPO ENTREGA -->
+<!-- ========================= -->
+
+<div class="mb-3">
+    <label>Comprobante de pago</label>
+    <select name="omprobante" id="comprobante" class="form-control" onchange="TipoComprobante()">
+        <option value="boleta" {% if usuario.tipo_cliente == 'boleta' %}selected{% endif %}>Boleta</option>
+        <option value="factura" {% if usuario.tipo_cliente == 'factura' %}selected{% endif %}>Factura</option>
+    </select>
+</div>
+
+
+<label class="form-label">Tipo de entrega</label>
+
+<select name="tipo_entrega" id="tipo_entrega" class="form-control mb-3" required>
+    <option value="">Seleccione una opción</option>
+    <option value="delivery">Delivery</option>
+    <option value="recojo">Recojo en tienda</option>
+</select>
+
+<!-- ========================= -->
+<!-- DIRECCIÓN -->
+<!-- ========================= -->
+
+<div id="campo-direccion">
+
+<label class="form-label">Dirección</label>
+
+<input 
+type="text" 
+name="direccion" 
+id="direccion"
+class="form-control mb-3"
+placeholder="Ej: Av. Siempre Viva 123"
+>
+
+</div>
+
+<!-- ========================= -->
+<!-- MÉTODO PAGO -->
+<!-- ========================= -->
+
+<label class="form-label">Método de pago</label>
+
+<select name="metodo_pago" id="metodo_pago" class="form-control mb-3" required>
+    <option value="">Seleccione una opción</option>
+    <option value="efectivo">Efectivo</option>
+    <option value="yape">Yape / Plin</option>
+    <option value="tarjeta">Tarjeta</option>
+</select>
+
+<!-- ========================= -->
+<!-- YAPE -->
+<!-- ========================= -->
+
+<div id="pago-yape" style="display:none;">
+
+<label>Número de celular</label>
+<input type="text" name="celular" class="form-control mb-2"
+pattern="[0-9]{9}" placeholder="987654321">
+
+<label>Código de confirmación</label>
+<input type="text" name="codigo" class="form-control mb-3"
+pattern="[0-9]{6}" placeholder="123456">
+
+</div>
+
+<!-- ========================= -->
+<!-- TARJETA -->
+<!-- ========================= -->
+
+<div id="pago-tarjeta" style="display:none;">
+
+<label>Número de tarjeta</label>
+<input type="text" name="tarjeta" class="form-control mb-2"
+pattern="[0-9]{16}" placeholder="0000 0000 0000 0000">
+
+<label>Fecha vencimiento</label>
+<input type="text" name="fecha_tarjeta" class="form-control mb-2"
+pattern="[0-9]{2}/[0-9]{2}" placeholder="MM/AA">
+
+<label>CVV</label>
+<input type="text" name="cvv" class="form-control mb-3"
+pattern="[0-9]{3}" placeholder="123">
+
+</div>
+
+<!-- ========================= -->
+<!-- BOTÓN -->
+<!-- ========================= -->
+
+<button class="btn btn-sulpaa w-100">
+Confirmar compra
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- SCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+// =============================
+// CONFIRMAR COMPRA
+// =============================
+function confirmarCompra(){
+    return confirm("Una vez realizada la compra no se podrá cancelar. ¿Deseas continuar?");
+}
+
+// =============================
+// REFERENCIAS
+// =============================
+
+const metodo = document.getElementById("metodo_pago");
+const yape = document.getElementById("pago-yape");
+const tarjeta = document.getElementById("pago-tarjeta");
+
+const tipoEntrega = document.getElementById("tipo_entrega");
+const campoDireccion = document.getElementById("campo-direccion");
+const inputDireccion = document.getElementById("direccion");
+
+// =============================
+// MOSTRAR CAMPOS DE PAGO
+// =============================
+
+metodo.addEventListener("change", function(){
+
+    yape.style.display = "none";
+    tarjeta.style.display = "none";
+
+    if(this.value === "yape"){
+        yape.style.display = "block";
+    }
+
+    if(this.value === "tarjeta"){
+        tarjeta.style.display = "block";
+    }
+
+});
+
+// =============================
+// OCULTAR DIRECCIÓN SI RECOJO
+// =============================
+
+tipoEntrega.addEventListener("change", function(){
+
+    if(this.value === "recojo"){
+
+        campoDireccion.style.display = "none";
+        inputDireccion.removeAttribute("required");
+
+    }else{
+
+        campoDireccion.style.display = "block";
+        inputDireccion.setAttribute("required", "true");
+
+    }
+
+});
+
+
+</script>
+
+{% endblock %}

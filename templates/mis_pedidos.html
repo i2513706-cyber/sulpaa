@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis pedidos{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<!-- ============================= -->
+<!-- TÍTULO -->
+<!-- ============================= -->
+<h2 class="mb-4 fw-bold">
+<i class="bi bi-bag-check"></i> Mis pedidos
+</h2>
+
+<!-- ============================= -->
+<!-- ALERTA -->
+<!-- ============================= -->
+{% if request.args.get('ok') %}
+<div class="alert alert-success text-center">
+    Compra realizada correctamente
+</div>
+{% endif %}
+
+{% if pedidos %}
+
+{% for p in pedidos %}
+
+<div class="card mb-4 shadow-sm border-0 pedido-card">
+
+<div class="card-body">
+
+<!-- ============================= -->
+<!-- HEADER PEDIDO -->
+<!-- ============================= -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h5 class="fw-bold mb-0">
+Pedido #{{ loop.index }}
+</h5>
+
+<span class="text-muted small">
+{{ p.fecha }}
+</span>
+
+</div>
+
+<hr>
+
+<!-- ============================= -->
+<!-- ESTADOS -->
+<!-- ============================= -->
+
+<div class="row mb-3">
+
+<!-- ESTADO PEDIDO -->
+<div class="col-md-4">
+<small class="text-muted">Estado</small><br>
+<strong class="
+{% if p.estado == 'Pendiente' %}text-warning
+{% elif p.estado == 'En camino' %}text-primary
+{% elif p.estado == 'Entregado' %}text-success
+{% endif %}
+">
+{{ p.estado }}
+</strong>
+</div>
+
+<!-- ESTADO PAGO -->
+<div class="col-md-4">
+<small class="text-muted">Pago</small><br>
+<strong class="
+{% if p.pago == 'Pagado' %}text-success
+{% else %}text-danger
+{% endif %}
+">
+{{ p.pago }}
+</strong>
+</div>
+
+<!-- MÉTODO -->
+<div class="col-md-4">
+<small class="text-muted">Método</small><br>
+<span>{{ p.metodo_pago }}</span>
+</div>
+
+</div>
+
+<!-- ============================= -->
+<!-- ENTREGA -->
+<!-- ============================= -->
+
+<div class="mb-3">
+
+<small class="text-muted">Entrega</small>
+
+{% if p.tipo_entrega == 'delivery' %}
+
+<p class="mb-1">
+<i class="bi bi-geo-alt"></i> {{ p.direccion }}
+</p>
+
+<p class="text-primary small mb-0">
+<i class="bi bi-truck"></i> Entrega estimada: Mañana 2:00 PM - 6:00 PM
+</p>
+
+{% else %}
+
+<p class="mb-1">
+<i class="bi bi-shop"></i> Recojo en tienda
+</p>
+
+<p class="text-success small mb-0">
+<i class="bi bi-clock"></i> Horario: 9:00 AM - 6:00 PM
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- ============================= -->
+<!-- TOTAL -->
+<!-- ============================= -->
+
+<div class="d-flex justify-content-between align-items-center">
+
+<span class="text-muted">Total</span>
+
+<span class="fw-bold text-success fs-5">
+S/ {{ p.total }}
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<!-- ============================= -->
+<!-- VACÍO -->
+<!-- ============================= -->
+
+<div class="text-center mt-5">
+
+<h5 class="text-muted">No tienes pedidos aún</h5>
+
+<a href="/tienda" class="btn btn-success mt-3">
+Ir a la tienda
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

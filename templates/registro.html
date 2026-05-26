@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+/* ============================= */
+/* FONDO */
+/* ============================= */
+body {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+}
+
+/* ============================= */
+/* TARJETA */
+/* ============================= */
+.register-card {
+    max-width: 500px;
+    margin: auto;
+    margin-top: 60px;
+    padding: 35px;
+    border-radius: 16px;
+    background: white;
+}
+
+/* ============================= */
+/* TITULO */
+/* ============================= */
+.register-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+.form-control {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* ============================= */
+/* BOTÓN */
+/* ============================= */
+.btn-register {
+    background: linear-gradient(90deg, #059669, #047857);
+    color: white;
+    border: none;
+    font-weight: 500;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.btn-register:hover {
+    opacity: 0.9;
+}
+
+</style>
+
+<div class="container">
+
+<div class="card shadow-sm register-card">
+
+<h4 class="register-title">Crear cuenta</h4>
+
+<form method="POST">
+
+<!-- NOMBRE -->
+<input type="text" name="nombre" placeholder="Nombre" class="form-control mb-3" required>
+
+<!-- APELLIDO PATERNO -->
+<input type="text" name="apellido_paterno" placeholder="Apellido Paterno" class="form-control mb-3" required>
+
+<!-- APELLIDO MATERNO -->
+<input type="text" name="apellido_materno" placeholder="Apellido Materno" class="form-control mb-3" required>
+
+<!-- CORREO -->
+<input type="email" name="correo" placeholder="Correo electrónico" class="form-control mb-3" required>
+
+<!-- DIRECCIÓN -->
+<input type="text" name="direccion" placeholder="Dirección" class="form-control mb-3">
+
+<!-- PASSWORD -->
+<input type="password" name="password" placeholder="Contraseña" class="form-control mb-3" required>
+
+<!-- BOTÓN -->
+<button class="btn btn-register w-100">
+Registrarse
+</button>
+
+</form>
+
+<!-- MENSAJE -->
+{% if mensaje %}
+<div class="alert alert-danger mt-3 text-center">
+{{ mensaje }}
+</div>
+{% endif %}
+
+<!-- LINK LOGIN -->
+<div class="text-center mt-3">
+¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

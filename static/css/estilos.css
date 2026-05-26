@@ -1,0 +1,294 @@
+/* ============================= */
+/* ESTILO GLOBAL */
+/* ============================= */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+}
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+
+.navbar {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ============================= */
+/* LOGO */
+/* ============================= */
+
+.logo-img {
+    height: 42px;
+    object-fit: contain;
+}
+
+/* ============================= */
+/* BUSCADOR */
+/* ============================= */
+
+.buscador {
+    width: 320px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    transition: all 0.2s ease;
+}
+
+.buscador:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 0.15rem rgba(5, 150, 105, 0.25);
+}
+
+/* ============================= */
+/* BOTONES GENERALES */
+/* ============================= */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #10b981, #059669);
+    border: none;
+}
+
+.btn-success:hover {
+    opacity: 0.9;
+}
+
+/* ============================= */
+/* CARDS */
+/* ============================= */
+
+.card {
+    border-radius: 16px;
+    border: none;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* ============================= */
+/* SOMBRAS SUAVES */
+/* ============================= */
+
+.shadow-sm {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+}
+
+/* ============================= */
+/* BADGES */
+/* ============================= */
+
+.badge {
+    font-size: 12px;
+    padding: 6px 8px;
+}
+
+/* ============================= */
+/* TEXTOS */
+/* ============================= */
+
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    color: #111827;
+}
+
+p {
+    color: #374151;
+}
+
+/* ============================= */
+/* EFECTO HOVER (PROFESIONAL) */
+/* ============================= */
+
+.card:hover {
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
+
+/* ============================= */
+/* BOTONES OUTLINE */
+/* ============================= */
+
+.btn-outline-dark {
+    border-radius: 10px;
+}
+
+.btn-outline-primary {
+    border-radius: 10px;
+}
+
+/* ============================= */
+/* TARJETAS DE PRODUCTO */
+/* ============================= */
+.card-producto{
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.card-producto:hover{
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ============================= */
+/* IMAGEN PRODUCTO */
+/* ============================= */
+.img-producto{
+    height: 220px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* ============================= */
+/* CARRITO */
+/* ============================= */
+
+.card-body img {
+    border-radius: 10px;
+}
+
+/* Botones cantidad */
+.btn-outline-success,
+.btn-outline-danger {
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Hover botones */
+.btn-outline-success:hover {
+    background-color: #059669;
+    color: white;
+}
+
+.btn-outline-danger:hover {
+    background-color: #dc2626;
+    color: white;
+}
+
+/* Botón eliminar */
+.btn-outline-dark {
+    border-radius: 8px;
+}
+
+/* Resumen compra */
+.card h5 {
+    font-weight: 600;
+}
+
+/* Total resaltado */
+.text-success {
+    color: #059669 !important;
+}
+
+/* ============================= */
+/* PEDIDOS */
+/* ============================= */
+
+.pedido-card{
+    border-radius: 15px;
+    transition: all 0.25s ease;
+}
+
+.pedido-card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.06);
+}
+
+/* ============================= */
+/* PERFIL / EDITAR PERFIL */
+/* ============================= */
+
+.perfil-container {
+    max-width: 550px;
+    margin: auto;
+    margin-top: 60px;
+}
+
+.card-perfil {
+    border-radius: 16px;
+    padding: 30px;
+    background: white;
+}
+
+/* ============================= */
+/* ICONO PERFIL */
+/* ============================= */
+.perfil-icon {
+    font-size: 50px;
+    color: #059669;
+}
+
+/* ============================= */
+/* INPUTS */
+/* ============================= */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 0.1rem rgba(5, 150, 105, 0.25);
+}
+
+/* ============================= */
+/* BOTÓN PERSONALIZADO */
+/* ============================= */
+.btn-sulpaa {
+    background: linear-gradient(90deg, #059669, #047857);
+    color: white;
+    border: none;
+    border-radius: 10px;
+}
+
+.btn-sulpaa:hover {
+    opacity: 0.9;
+}
+
+/* ============================= */
+/* TABLAS ADMIN */
+/* ============================= */
+
+.table th {
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* ============================= */
+/* TABLAS ADMIN */
+/* ============================= */
+
+.table th {
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Hover más suave */
+.table-hover tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+/* ============================= */
+/* FORMULARIOS ADMIN */
+/* ============================= */
+
+.card form .form-control {
+    border-radius: 10px;
+}
+
+.card form .form-control:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 0.1rem rgba(5, 150, 105, 0.25);
+}

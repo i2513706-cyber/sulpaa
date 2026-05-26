@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}Editar perfil{% endblock %}
+
+{% block content %}
+
+<div class="container">
+<div class="card p-4">
+
+<h4>Editar perfil</h4>
+<hr>
+
+<form method="POST">
+
+<!-- TIPO -->
+<div class="mb-3">
+    <label>Tipo de cliente</label>
+    <select name="tipo_cliente" id="tipoCliente" class="form-control" onchange="cambiarTipo()">
+        <option value="natural" {% if usuario.tipo_cliente == 'natural' %}selected{% endif %}>Persona</option>
+        <option value="empresa" {% if usuario.tipo_cliente == 'empresa' %}selected{% endif %}>Empresa</option>
+    </select>
+</div>
+
+<!-- ================= PERSONA ================= -->
+<div id="persona">
+
+    <div class="mb-2">
+        <label>DNI</label>
+        <input type="text" name="dni" id="dni" class="form-control"
+        value="{{ usuario.dni or '' }}" maxlength="8">
+        <button type="button" onclick="consultarDNI()" class="btn btn-sm btn-primary mt-1">Consultar</button>
+    </div>
+
+    <input name="nombre" class="form-control mb-2" placeholder="Nombres"
+        value="{{ usuario.nombre or '' }}">
+
+    <input name="apellido_paterno" class="form-control mb-2" placeholder="Apellido paterno"
+        value="{{ usuario.apellido_paterno or '' }}">
+
+    <input name="apellido_materno" class="form-control mb-2" placeholder="Apellido materno"
+        value="{{ usuario.apellido_materno or '' }}">
+
+</div>
+
+<!-- ================= EMPRESA ================= -->
+<div id="empresa">
+
+    <div class="mb-2">
+        <label>RUC</label>
+        <input type="text" name="ruc" id="ruc" class="form-control"
+        value="{{ usuario.ruc or '' }}" maxlength="11">
+        <button type="button" onclick="consultarRUC()" class="btn btn-sm btn-dark mt-1">Consultar</button>
+    </div>
+
+    <input name="razon_social" class="form-control mb-2" placeholder="Razón social"
+        value="{{ usuario.razon_social or '' }}">
+
+</div>
+
+<!-- COMUNES -->
+<input name="correo" class="form-control mb-2" placeholder="Correo"
+    value="{{ usuario.correo }}">
+
+<input name="direccion" class="form-control mb-3" placeholder="Dirección"
+    value="{{ usuario.direccion }}">
+
+<button class="btn btn-success">Guardar</button>
+
+</form>
+</div>
+</div>
+
+<script>
+
+function cambiarTipo(){
+
+    const tipo = document.getElementById("tipoCliente").value;
+
+    document.getElementById("persona").style.display = (tipo === "natural") ? "block" : "none";
+    document.getElementById("empresa").style.display = (tipo === "empresa") ? "block" : "none";
+}
+
+window.onload = cambiarTipo;
+
+
+// DNI API
+async function consultarDNI(){
+
+    const dni = document.getElementById("dni").value.trim();
+    if(dni.length !== 8) return alert("DNI inválido");
+
+    const token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImkyNTEzNzA2QGNvbnRpbmVudGFsLmVkdS5wZSJ9.3adN94fXGhFrHZ93BYVY8UK725aSaUHflbKbWg9spro";
+
+    try{
+        const res = await fetch(`https://dniruc.apisperu.com/api/v1/dni/${dni}?token=${token}`);
+        const data = await res.json();
+
+        document.querySelector("input[name='nombre']").value = data.nombres;
+        document.querySelector("input[name='apellido_paterno']").value = data.apellidoPaterno;
+        document.querySelector("input[name='apellido_materno']").value = data.apellidoMaterno;
+
+    }catch{
+        alert("Error DNI");
+    }
+}
+
+
+// RUC API
+async function consultarRUC(){
+
+    const ruc = document.getElementById("ruc").value.trim();
+    if(ruc.length !== 11) return alert("RUC inválido");
+
+    const token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJlbWFpbCI6ImkyNTEzNzA2QGNvbnRpbmVudGFsLmVkdS5wZSJ9.3adN94fXGhFrHZ93BYVY8UK725aSaUHflbKbWg9spro";
+
+    try{
+        const res = await fetch(`https://dniruc.apisperu.com/api/v1/ruc/${ruc}?token=${token}`);
+        const data = await res.json();
+
+        document.querySelector("input[name='razon_social']").value = data.razonSocial;
+
+    }catch{
+        alert("Error RUC");
+    }
+}
+
+</script>
+
+{% endblock %}
