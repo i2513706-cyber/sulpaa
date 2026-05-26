@@ -438,8 +438,10 @@ def registro():
 
             conn.commit()
 
+            usuario_id = cursor.lastrowid
+
             try:
-                send_welcome_email(correo, nombre)
+                send_welcome_email(correo, nombre, usuario_id)
             except Exception as e:
                 logging.error(f"Error al enviar email de bienvenida a {correo}: {e}")
 
